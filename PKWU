@@ -1,0 +1,684 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alur Jasa Instalasi & Aktivasi Windows</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #06b6d4;
+      --success: #10b981;
+      --dark: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --light: #f8fafc;
+      --border: #e2e8f0;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.12), transparent 35%),
+        #f1f5f9;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a, #172554 60%, #1e40af);
+      color: white;
+      padding: 80px 20px 110px;
+      text-align: center;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(5px);
+      opacity: 0.2;
+    }
+
+    .hero::before {
+      width: 280px;
+      height: 280px;
+      background: #38bdf8;
+      top: -150px;
+      left: -80px;
+    }
+
+    .hero::after {
+      width: 350px;
+      height: 350px;
+      background: #6366f1;
+      right: -120px;
+      bottom: -200px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .windows-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+      transform: perspective(500px) rotateY(-8deg);
+    }
+
+    .windows-icon span {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      border-radius: 4px;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 680px;
+      margin: auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+    }
+
+    /* MAIN */
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: -55px auto 70px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .intro-card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 25px 70px rgba(15, 23, 42, 0.12);
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .intro-card h2 {
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* FLOW */
+    .flow {
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .flow::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        var(--primary),
+        var(--secondary),
+        var(--success)
+      );
+      border-radius: 10px;
+    }
+
+    .step {
+      width: 50%;
+      position: relative;
+      padding: 0 55px 50px;
+    }
+
+    .step:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .step:nth-child(even) {
+      left: 50%;
+      text-align: left;
+    }
+
+    .step-number {
+      position: absolute;
+      top: 5px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 800;
+      border: 4px solid #dbeafe;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+      z-index: 2;
+    }
+
+    .step:nth-child(odd) .step-number {
+      right: -24px;
+    }
+
+    .step:nth-child(even) .step-number {
+      left: -24px;
+    }
+
+    .card {
+      display: inline-block;
+      width: 100%;
+      max-width: 450px;
+      text-align: left;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+      border-color: #bfdbfe;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: #eff6ff;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      color: var(--dark);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .card ul {
+      margin-top: 12px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    /* SPECIAL CARDS */
+    .activation .icon {
+      background: #ecfdf5;
+    }
+
+    .activation .step-number {
+      color: var(--success);
+      border-color: #d1fae5;
+    }
+
+    .final .icon {
+      background: #f0fdfa;
+    }
+
+    .final .step-number {
+      color: var(--success);
+      border-color: #ccfbf1;
+    }
+
+    /* CTA */
+    .cta {
+      margin-top: 20px;
+      padding: 40px;
+      border-radius: 26px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.25);
+    }
+
+    .cta h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #e0f2fe;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: white;
+      color: var(--primary-dark);
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .hero {
+        padding: 60px 20px 90px;
+      }
+
+      .container {
+        width: min(100% - 20px, 1100px);
+      }
+
+      .intro-card {
+        padding: 24px 20px;
+      }
+
+      .flow::before {
+        left: 24px;
+      }
+
+      .step,
+      .step:nth-child(even),
+      .step:nth-child(odd) {
+        width: 100%;
+        left: 0;
+        padding: 0 0 35px 70px;
+        text-align: left;
+      }
+
+      .step-number,
+      .step:nth-child(odd) .step-number,
+      .step:nth-child(even) .step-number {
+        left: 0;
+        right: auto;
+        width: 48px;
+        height: 48px;
+      }
+
+      .card {
+        max-width: none;
+      }
+
+      .cta {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="windows-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <h1>Instalasi & Aktivasi Windows</h1>
+
+      <p>
+        Alur layanan profesional untuk memastikan perangkat Anda
+        siap digunakan dengan Windows yang terinstal, terkonfigurasi,
+        dan teraktivasi menggunakan lisensi yang sah.
+      </p>
+
+      <div class="badge">
+        ✦ Proses Terstruktur & Profesional
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container">
+
+    <section class="intro-card">
+      <h2>Bagaimana Prosesnya?</h2>
+      <p>
+        Kami menangani proses mulai dari konsultasi, pengecekan perangkat,
+        instalasi Windows, konfigurasi driver, aktivasi lisensi,
+        hingga quality control sebelum perangkat diserahkan kembali.
+      </p>
+    </section>
+
+    <!-- FLOW -->
+    <section class="flow">
+
+      <!-- 01 -->
+      <div class="step">
+        <div class="step-number">01</div>
+
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>Konsultasi</h3>
+          <p>
+            Pelanggan menyampaikan kebutuhan dan kendala perangkat
+            kepada admin atau teknisi.
+          </p>
+
+          <ul>
+            <li>Instalasi Windows</li>
+            <li>Reinstall / reset</li>
+            <li>Upgrade Windows</li>
+            <li>Aktivasi Windows</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="step">
+        <div class="step-number">02</div>
+
+        <div class="card">
+          <div class="icon">🔍</div>
+          <h3>Cek Kondisi Perangkat</h3>
+          <p>
+            Teknisi memeriksa spesifikasi dan kondisi perangkat
+            sebelum proses pengerjaan.
+          </p>
+
+          <ul>
+            <li>Spesifikasi laptop / PC</li>
+            <li>Kondisi storage</li>
+            <li>Versi Windows</li>
+            <li>Kebutuhan pelanggan</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="step">
+        <div class="step-number">03</div>
+
+        <div class="card">
+          <div class="icon">💰</div>
+          <h3>Penentuan Layanan & Harga</h3>
+          <p>
+            Admin memberikan informasi mengenai jenis layanan,
+            estimasi waktu pengerjaan, dan biaya.
+          </p>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="step">
+        <div class="step-number">04</div>
+
+        <div class="card">
+          <div class="icon">💾</div>
+          <h3>Backup Data</h3>
+          <p>
+            Data penting pelanggan diperiksa dan dibackup terlebih dahulu
+            apabila proses instalasi berpotensi menghapus data.
+          </p>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="step">
+        <div class="step-number">05</div>
+
+        <div class="card">
+          <div class="icon">⚙️</div>
+          <h3>Persiapan Instalasi</h3>
+          <p>
+            Teknisi menyiapkan media instalasi dan memastikan
+            perangkat siap untuk proses instalasi Windows.
+          </p>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="step">
+        <div class="step-number">06</div>
+
+        <div class="card">
+          <div class="icon">💻</div>
+          <h3>Instalasi Windows</h3>
+          <p>
+            Windows diinstal sesuai kebutuhan dan edisi lisensi
+            yang dimiliki pelanggan.
+          </p>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="step">
+        <div class="step-number">07</div>
+
+        <div class="card">
+          <div class="icon">🔧</div>
+          <h3>Driver & Windows Update</h3>
+          <p>
+            Setelah instalasi selesai, teknisi memasang driver
+            dan melakukan update sistem.
+          </p>
+
+          <ul>
+            <li>Wi-Fi</li>
+            <li>Audio</li>
+            <li>Bluetooth</li>
+            <li>Display</li>
+            <li>USB & perangkat lainnya</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 08 -->
+      <div class="step activation">
+        <div class="step-number">08</div>
+
+        <div class="card">
+          <div class="icon">🔑</div>
+          <h3>Aktivasi Windows</h3>
+          <p>
+            Windows diaktivasi menggunakan product key atau
+            lisensi digital yang sah milik pelanggan.
+          </p>
+        </div>
+      </div>
+
+      <!-- 09 -->
+      <div class="step">
+        <div class="step-number">09</div>
+
+        <div class="card">
+          <div class="icon">📦</div>
+          <h3>Instalasi Software</h3>
+          <p>
+            Software tambahan dapat dipasang sesuai paket layanan
+            atau permintaan pelanggan, dengan lisensi yang sesuai.
+          </p>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="step">
+        <div class="step-number">10</div>
+
+        <div class="card">
+          <div class="icon">✅</div>
+          <h3>Quality Control</h3>
+          <p>
+            Teknisi melakukan pengecekan akhir untuk memastikan
+            perangkat berfungsi dengan normal.
+          </p>
+
+          <ul>
+            <li>Windows berjalan normal</li>
+            <li>Status aktivasi terverifikasi</li>
+            <li>Driver tidak bermasalah</li>
+            <li>Internet berfungsi</li>
+            <li>Restart & shutdown normal</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="step">
+        <div class="step-number">11</div>
+
+        <div class="card">
+          <div class="icon">🤝</div>
+          <h3>Serah Terima</h3>
+          <p>
+            Perangkat dikembalikan kepada pelanggan setelah seluruh
+            proses selesai dan dinyatakan layak digunakan.
+          </p>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="step final">
+        <div class="step-number">12</div>
+
+        <div class="card">
+          <div class="icon">🛡️</div>
+          <h3>Garansi & After-Sales</h3>
+          <p>
+            Pelanggan dapat menghubungi teknisi apabila terdapat
+            kendala yang berkaitan dengan pekerjaan selama masa garansi.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Perangkat Siap Digunakan</h2>
+      <p>
+        Instalasi selesai, Windows terkonfigurasi, dan perangkat
+        siap digunakan untuk kebutuhan sehari-hari.
+      </p>
+
+      <button class="btn" onclick="scrollToTop()">
+        ↑ Kembali ke Atas
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Jasa Instalasi & Aktivasi Windows
+  </footer>
+
+  <script>
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    // Animasi sederhana saat card masuk viewport
+    const cards = document.querySelectorAll(".card");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    cards.forEach((card) => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(25px)";
+      card.style.transition =
+        "opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease";
+
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>
+```
